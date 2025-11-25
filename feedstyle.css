@@ -1,0 +1,133 @@
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: #eef0ff;
+  }
+  header {
+    background: #003366;
+    color: white;
+    padding: 15px 0;
+    text-align: center;
+  }
+  
+  nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 10px;
+  }
+  
+  nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+  }
+  
+  nav a.active, nav a:hover {
+    background: #0059b3;
+  }
+  .header {
+    text-align: center;
+    background: #6a5acd;
+    color: white;
+    padding: 20px;
+  }
+  
+  .navbar {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .navbar a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+  }
+  
+  .navbar a:hover,
+  .navbar .active {
+    background: #8e7cff;
+  }
+  
+  .contact-section {
+    max-width: 600px;
+    margin: 40px auto;
+    background: #f5f6ff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow:
+        12px 12px 25px #c9cbe0,
+        -12px -12px 25px #ffffff;
+  }
+  
+  .contact-section h2 {
+    text-align: center;
+    color: #4c3ecf;
+  }
+  
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .contact-form input,
+  .contact-form textarea {
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    resize: none;
+    box-shadow:
+        inset 6px 6px 12px #d1d3e6,
+        inset -6px -6px 12px #ffffff;
+    background: #eef0ff;
+    font-size: 16px;
+  }
+  
+  .contact-form button {
+    padding: 12px;
+    background: #6a5acd;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.3s;
+  }
+  
+  .contact-form button:hover {
+    background: #8e7cff;
+  }
+  
+  .status {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 18px;
+    color: #4c3ecf;
+  }
+  
+  footer {
+    background: #003366;
+    color: white;
+    text-align: center;
+    padding: 10px;
+  }
+  
+  /* 📱 Полная адаптивность */
+  @media (max-width: 480px) {
+    .contact-section {
+      margin: 20px;
+      padding: 20px;
+    }
+  
+    .navbar a {
+      font-size: 14px;
+    }
+  }
+  

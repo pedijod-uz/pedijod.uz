@@ -1,0 +1,377 @@
+/* ========== Базовые настройки ========== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body, html {
+    height: 100%;
+    width: 100%;
+    font-family: "Segoe UI", sans-serif;
+    background: #f5f7fa;
+    color: #222;
+  }
+  
+  header {
+    background: #003366;
+    color: white;
+    padding: 15px 0;
+    text-align: center;
+  }
+  
+  nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 10px;
+  }
+  
+  nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+  }
+  
+  nav a.active, nav a:hover {
+    background: #0059b3;
+  }
+  
+  /* ========== Введение / Intro ========== */
+  .intro {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: url("1.jpg") no-repeat center center/cover;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    padding-top: 100px;
+  }
+  
+  .intro__overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 100px;
+  }
+  
+  .intro__content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    padding: 10px;
+    opacity: 0;
+    transform: translateY(50px);
+    animation: fadeUp 1.5s ease-out forwards;
+  }
+  
+  .intro__content h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 20px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  }
+  
+  .btn {
+    background-color: #0077cc;
+    color: #fff;
+    text-decoration: none;
+    margin-top: 40px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .btn:hover {
+    background-color: #005fa3;
+  }
+  
+  /* ========== Fullscreen / Профиль ========== */
+  .fullscreen {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #1f2f2f;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    overflow: hidden;
+  }
+  
+  .fullscreen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 0;
+  }
+  
+  .fullscreen .profile {
+    display: flex;
+    align-items: center;       /* вертикальное выравнивание текста и фото */
+    gap: 30px;                 /* расстояние между фото и текстом */
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;           /* чтобы на маленьких экранах текст падал под фото */
+  }
+  
+  .fullscreen .profile img {
+    width: 380px;             /* размер фото на больших экранах */
+    max-width: 100%;          /* чтобы не выходило за пределы контейнера */
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  
+  .fullscreen .profile div {
+    flex: 1;                  /* текст занимает всё оставшееся пространство */
+  }
+  
+  
+  .fullscreen .profile h3 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    margin-bottom: 10px;
+  }
+  
+  .fullscreen .profile p {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    line-height: 1.6;
+    color: #ddd;
+  }
+  
+  /* ========== Анимация ========== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* ========== Footer ========== */
+  footer {
+    background: #003366;
+    color: white;
+    text-align: center;
+    padding: 10px;
+  }
+  
+  /* ========== Медиа-запросы для адаптивности ========== */
+  @media (max-width: 1024px) {
+    nav {
+      gap: 10px;
+    }
+    
+    .fullscreen .profile {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    header h1 {
+      font-size: clamp(1.5rem, 5vw, 2rem);
+    }
+  
+    .intro__content h2 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      padding: 0 10px;
+    }
+  
+    .fullscreen .profile img {
+      width: 250px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    nav {
+      flex-direction: column;
+      gap: 8px;
+    }
+  
+    .intro {
+      padding-top: 60px;
+    }
+  
+    .intro__content p {
+      font-size: 1rem;
+      margin-bottom: 40px;
+    }
+  
+    .fullscreen .profile img {
+      width: 180px;
+    }
+  
+    .fullscreen .profile h3 {
+      font-size: 1.5rem;
+    }
+  
+    .fullscreen .profile p {
+      font-size: 0.9rem;
+    }
+  }
+  .lectures-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 60px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .lecture-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.08);
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .lecture-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+  }
+  
+  .btnl {
+    display: inline-block;
+    margin: 5px;
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #0056b3, #007bff);
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.3s, transform 0.2s;
+  }
+  
+  .btnl:hover {
+    background: linear-gradient(135deg, #003d80, #0056b3);
+    transform: scale(1.05);
+  }
+
+  /* Контейнер задач */
+.tasks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 30px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  /* Карточки задач */
+  .task-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    padding: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: left;
+  }
+  
+  .task-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  }
+  
+  .task-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+    color: #222;
+  }
+  
+  .task-card p {
+    color: #555;
+    line-height: 1.5;
+  }
+  
+  /* Кнопка загрузки */
+  .tasks button {
+    grid-column: 1 / -1; /* кнопка занимает всю ширину контейнера */
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #0056b3, #007bff);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s, transform 0.2s;
+  }
+  
+  .tasks button:hover {
+    background: linear-gradient(135deg, #003d80, #0056b3);
+    transform: scale(1.05);
+  }
+  
+.fullscreen1 h2,
+.fullscreen1 p {
+  text-align: center;
+  max-width: 800px; /* чтобы текст не растягивался слишком сильно на больших экранах */
+  margin: 0 auto 10px; /* центрирование и отступ снизу */
+}
+
+/* Центрирование заголовка и текста */
+.fullscreen1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  
+  /* Контейнер карточек */
+  .tasks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    width: 100%;
+    margin-top: 10px;
+  }
+  
+  /* Карточка PDF */
+  .pdf-card {
+    display: flex;                 /* делаем карточку флекс-контейнером */
+    flex-direction: column;        /* элементы располагаются сверху вниз */
+    justify-content: center;       /* центрируем по вертикали */
+    align-items: center;           /* центрируем по горизонтали */
+    text-align: center;            /* центрирование текста */
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    padding: 20px;
+    text-decoration: none;
+    color: #222;
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+  }  
+  
+  .pdf-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    background: linear-gradient(135deg, #e0f0ff, #cce5ff);
+  }
+  
+  .pdf-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+  }
+  
+  .pdf-card p {
+    color: #555;
+    line-height: 1.5;
+  }
+  
+  /* Адаптация под маленькие экраны */
+  @media (max-width: 768px) {
+    .tasks {
+      grid-template-columns: 1fr;
+    }
+  }
+  

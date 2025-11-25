@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aloqa</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="feedstyle.css">
+  <script src="feedscript.js" defer></script>
+</head>
+<body>
+
+<header>
+  <h1>Aloqa</h1>
+  <nav class="navbar">
+    <a href="index.html">Bosh sahifa</a>
+    <a href="lectures.html">Ma'ruzalar</a>
+    <a href="practice.html">Amaliy mashg‘ulotlar</a>
+    <a href="self.html">Mustaqil ta'lim</a>
+    <a href="feedback.html" class="active">Aloqa</a>
+    <a href="news.html">Yangiliklar</a>
+  </nav>
+</header>
+
+<main>
+  <section class="contact-section">
+    <h2>Savol va takliflar bo‘lsa, biz bilan bog'laning</h2>
+
+    <form id="feedbackForm" class="contact-form">
+      <label>Ismingiz:</label>
+      <input type="text" id="name" required>
+
+      <label>Email:</label>
+      <input type="email" id="email" required>
+
+      <label>Savol va takliflar:</label>
+      <textarea id="message" required></textarea>
+
+      <button type="submit">Yuborish</button>
+
+      <p id="status" class="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 Ta'limiy portal: pedijod.uz</p>
+</footer>
+
+</body>
+</html>

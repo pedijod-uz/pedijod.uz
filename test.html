@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adaptiv Test – Mustaqil ta'lim</title>
+
+<style>
+    :root {
+        --bg: #eef0ff;
+        --card: #f5f6ff;
+        --white: #ffffff;
+        --shadow-light: #ffffff;
+        --shadow-dark: #c9cbe0;
+        --accent1: #6a5acd;
+        --accent2: #8e7cff;
+    }
+
+    body {
+        font-family: "Segoe UI", sans-serif;
+        background: var(--bg);
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 700px;
+        background: var(--card);
+        margin: 20px auto;
+        padding: 20px;
+        border-radius: 25px;
+        box-shadow: 14px 14px 28px var(--shadow-dark),
+                    -14px -14px 28px var(--shadow-light);
+        animation: fadeIn 0.7s ease;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    h1 {
+        text-align: center;
+        color: var(--accent1);
+        font-size: 2rem;
+        margin-bottom: 15px;
+    }
+
+    /* Прогресс-бар */
+    #progress {
+        width: 100%;
+        height: 14px;
+        background: #d9dbf9;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 25px;
+    }
+
+    #progress-bar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent1), var(--accent2));
+        transition: width 0.3s ease;
+    }
+
+    /* Блок вопроса */
+    .question-box {
+        background: var(--white);
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 8px 8px 16px #d1d3e6,
+                    -8px -8px 16px var(--white);
+        margin-bottom: 30px;
+        animation: fadeIn 0.5s ease;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+    }
+
+    /* Кнопки */
+    .answers button {
+        width: 100%;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 14px;
+        background: #fff;
+        border: none;
+        font-size: 1rem;
+        cursor: pointer;
+        box-shadow: 6px 6px 12px #d1d3e6,
+                    -6px -6px 12px #ffffff;
+        transition: 0.2s;
+    }
+
+    .answers button:hover {
+        transform: scale(1.03);
+        background: #f1edff;
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    #result {
+        text-align: center;
+        font-size: 1.7rem;
+        padding: 20px;
+        color: var(--accent1);
+    }
+
+    #restart {
+        margin-top: 20px;
+        padding: 15px 25px;
+        background: var(--accent1);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 1.2rem;
+        width: 100%;
+    }
+
+    #restart:hover {
+        background: var(--accent2);
+    }
+
+    /* Адаптивность */
+    @media (max-width: 480px) {
+        .container {
+            border-radius: 15px;
+            padding: 15px;
+        }
+        h1 {
+            font-size: 1.6rem;
+        }
+        h2 {
+            font-size: 1.1rem;
+        }
+        .answers button {
+            font-size: 0.95rem;
+            padding: 12px;
+        }
+        #restart {
+            font-size: 1rem;
+        }
+    }
+
+    @media (min-width: 900px) {
+        h1 {
+            font-size: 2.3rem;
+        }
+        h2 {
+            font-size: 1.5rem;
+        }
+        .answers button {
+            font-size: 1.1rem;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Bilimingizni sinab ko‘ring</h1>
+
+    <div id="progress"><div id="progress-bar"></div></div>
+
+    <div id="quiz-wrapper">
+        <div class="question-box">
+            <h2 id="question"></h2>
+            <div class="answers" id="answers"></div>
+        </div>
+    </div>
+
+    <div id="result" class="hidden"></div>
+    <button id="restart" class="hidden" onclick="restart()">Qayta boshlash</button>
+</div>
+
+<script>
+const questions = [
+    {q: "Maqsadga qaratilganligi va g‘oyaviy yo‘nalganligi – bu tarbiyaning . . . ", a: ["Metodi", "Vositasi", "Tamoyili", "Qonuniyati"], correct: 2},
+    {q: "Tarbiya va tarbiyalanuvchilar orasidagi munosabatlar turiga qarab qanday turlariga bo’linadi?", a: ["Avtoritar, demokratik, liberal, erkin tarbiya", "Pragmatik, aksiologik, jamoaviy, individual tarbiya", "Fuqarolik, siyosiy, baynalmilal, axloqiy, estetik, mehnat, jismoniy", "Aqliy, mehnat, jismoniy tarbiya"], correct: 0},
+    {q: "(Yunoncha «metodos» - yo‘l) ushbu so’z nomi qaysi qatorda keltirilgan?", a: ["Vosita", "Tamoyil", "Metod", "Qonuniyat"], correct: 2},
+    {q: "Tarbiya metodlari ta’rifi qaysi qatorda keltirilgan?", a: ["Tarbiyalanuvchilaming ongi, irodasi, tuyg’ulari va xulqiga ta’sir etish usullari yig’indisidir", "Umumiy metodning bir qismi, alohida harakati", "Bu usul ham emas, metod ham emas, usullar yig’indisi", "Metodni tanlayotganda, tarbiyachida muvaffaqiyatga erishishga nisbatan ishonch bo‘lishi kerak"], correct: 0},
+    {q: "Tarbiya metodlarini tanlab olish shartlari nechta?", a: ["7", "8", "9", "10"], correct: 3},
+    {q: "Faoliyatni rag’batlash va motivatsiyalash metodlari qaysi qatorda keltirilgan?", a: ["Rag’batlantirish", "Tanbeh berish", "Uyaltirish", "Barcha javoblar to’g’ri"], correct: 3},
+    {q: "Faoliyatni tashkil etish va xulq-atvor me’yorlarini shaldlantirish (mashq) metodlari qaysi qatorda keltirilgan?", a: ["Mashq, pedagogik talab, ijtimoiy fikr", "Topshiriq, tarbiyalovchi vaziyat", "1 va 2 javoblar to’g’ri", "To’g’ri javob yo’q"], correct: 2},
+    {q: "Tarbiyalanuvchilarga ta’sir etishi natijalariga ko‘ra metodlar nechta guruhga bo’linadi?", a: ["2", "3", "4", "5"], correct: 0},
+    {q: "Shaxs ongini shakllantirish metodlari nechta?", a: ["9", "10", "11", "12"], correct: 1},
+    {q: "“O‘quvchi shaxsini g‘oyaviy va ma’naviy-axloqiy jihatdan shakllantirishda o‘qituvchining jonli so‘zi eng ta’sirchan metod hisoblanadi” ushbu ta’rif qaysi tarbiya metodga tegishli?", a: ["Tushintirish", "Hikoya", "Suhbat", "Namuna"], correct: 2},
+    {q: "Tarbiyalanuvchining xatti-harakati va faoliyatiga ijobiy baho berish asosida unga ishonch bildirish, ko‘nglim ko‘tarish va uni qo‘llab-quwatlash metodidir. Ushbu ta’rif qaysi tarbiya metodga nisbatan qo’llanilgan?", a: ["Tushuntirish", "Hikoya", "Suhbat", "Rag’batlantirish"], correct: 3},
+    {q: "O‘quvchilarda mehnat, ijtimoiy xulq va hayotiy tajriba ko‘nikmalarini shakllantirish maqsadida qo‘llaniladigan metod. Keltirilgan ta’rif tarbiyaning qaysi metodiga tegishli?", a: ["Topshiriq", "Tushuntirish", "Hikoya", "Suhbat"], correct: 0},
+    {q: "An’anaviy tarbiyaning asosiy instituti qaysi qatorda keltirilgan?", a: ["Maktab", "Mahalla", "Oila", "Pedagogik kengash"], correct: 2},
+    {q: "“Tarbiya hayotning tayanchi, shu boisdan har bir yoshni yaxshi o’qish va yozishga o’rgatish lozim” ushbu fikr qaysi manbada ko’rsatilgan?", a: ["Hadis", "Avesto", "Qur’on", "Tavsir"], correct: 1},
+    {q: "“Rashkdan saqlangin. U taloqning kalitidir. Eringga tez-tez tanbeh qilishni senga ta’qiqlayman. Chunki tanbeh nafrat uyg’otadi. O’zingni bezab yurgin. Buning uchun yaxshi vosita surmadir. Yana xushbo’y atirlardan foydalangin. Ularning ichida eng yaxshisi suvdir”. Ushbu fikr muallifi kim?", a: ["Farobiy", "Xorazmiy", "Beruniy", "Abu Ali ibn Sino"], correct: 2},
+    {q: "“U ona allasining tarbiyaviy aµamiyati µaіida tґxtalib, “Alla” ikki vazifani bajaradi, deydi.” Ushbu fikr maullifi qaysi qatorda keltirilgan?", a: ["Farobiy", "Xorazmiy", "Beruniy", "Abu Ali ibn Sino"], correct: 3},
+    {q: "“Farzand qanchalik bilimli, aіlli-xushli bo’lsa ota-onasining yuzi shunchalik yorug’ bo’ladi”. Ushbu fikr muallifi kim?", a: ["Yusuf Xos Hojib", "Farobiy", "Xorazmiy", "Beruniy"], correct: 0},
+    {q: "Qachon «Oila yili» deb e’lon qilindi?", a: ["1997-yil", "1998-yil", "1999-yil", "2000-yil"], correct: 1},
+    {q: "Oila ilmiy-amaliy markazi qachon tashkil etildi?", a: ["1998-yil 2-mart", "1998-yil 2-iyun", "1998-yil 2-fevral", "1998-yil 2-may"], correct: 2},
+    {q: "Yunonchadan tarjima qilinganda o‘rgatish, o‘qitish ma’nosini bildiradigan so’z qaysi qatorda keltirilgan?", a: ["Pedagog", "O’qituvchi", "Ta’lim", "Didaktika"], correct: 3},
+    {q: "Taniqli bolgar pedagogi I.Marev didaktikani rivojlanish bosqichlarini nechi bosqichda ko’rsatgan?", a: ["2", "4", "3", "5"], correct: 2},
+    {q: "O‘qitish jarayoni nechta vazifani bajaradi?", a: ["2", "3", "4", "5"], correct: 1},
+    {q: "O‘quvchi nutqining, fikrlashi, shaxsning sensorli va harakatlanish sohalari, emotsional- irodaviy, intellektual sohalarini rivojlantirishda o‘z aksini topadi. Ushbu ta’rif o’qitish jarayonining qaysi vazifasiga tegishli?", a: ["Ta’limiy", "Tarbiyaviy", "1 va 2 javoblar to’g’ri", "Rivojlantiruvchi"], correct: 3},
+    {q: "Qaysi qatorda didaktikaning asosiy kategoriyalari keltirilmagan?", a: ["Ko'nikma, malaka", "Axloqiy va diniy tarbiya", "Kompetentsiya, maqsad", "Mazmun, tashkil etish"], correct: 1},
+    {q: "O‘quv  jarayonining predmetli qo‘llab-quvvatlanishi, yangi materialni o‘zlashtirish jarayonida o‘qituvchi va o‘quvchilar tomonidan foydalaniladigan obyekt. Keltirilgan ushbu ta’rif qaysi tushunchaga tegishli?", a: ["Metod", "Natija", "Malaka", "Vosita"], correct: 3},
+    {q: "Ta’limnng  tashkiliy metodik tamoyillari qaysi qatorda keltirilgan?", a: ["Insonparvarlashtirish, Tabiat bilan uyg’unlik", "Madaniyat bilan uyg’unlik, ilmiylik", "Ta’limning fumdamentalligi va amaliy yo’nalganligi, Ta’lim va tarbiyaning uyg’unligi", "d.	Faollik va mustaqillik, ko’rsatmalilik"], correct: 3},
+    {q: "Bu tamoyil ta’lim jarayonida barkamol rivojlangan  shaxsni shakllantirishni ko‘zda tutadi. Ushbu ta’rif qaysi tamoyilga nisbatan qo’llanilgan?", a: ["Insonparvarlashtirish", "Tabiat bilan uyg’unlik", "Ta’lim va tarbiyaning uyg’unligi", "Ilmiylik"], correct: 2},
+    {q: "O‘quvchining o‘quv materialidagi qonuniyatlari aks ettirishi, tushunishi va o‘zlashtirishi uchun to‘g‘ri shart-sharoit yaratish maqsadi uchun zarur ahamiyat kasb etadi. Ushbu ta’rif qaysi tamoyilga nisbatan qo’llanilgan?", a: ["Insonparvarlashtirish", "Tabiat bilan uyg’unlik", "Ta’lim va tarbiyaning uyg’unligi", "Ilmiylik"], correct: 3},
+    {q: "Ta’limni azaldan mazmuni inson ongida nafaqat olam manzarasini, balki insondagi rivojlanish, yuksaklikka harakat va o‘sish holatida bo‘lgan o‘zining shaxs sifatidagi qiyofasini shakllantirishdan iborat. Ushbu ta’rif qaysi tamoyilga nisbatan qo’llanilgan?", a: ["Madaniyat bilan  uyg’unlik", "Insonparvarlashtirish", "Tabiat bilan uyg’unlik", "Ta’lim va tarbiyaning uyg’unligi"], correct: 0},
+    {q: "O‘qitishni shunday tashkil etishni nazarda tutadiki, bunda o‘quvchilar ilmiy bilimlami hamda ulami amalda qoilash usullarini ongli va faol egallab olishlari lozim. Ushbu ta’rif qaysi tamoyilga nisbatan qo’llanilgan?", a: ["Insonparvarlashtirish", "Tabiat bilan uyg’unlik", "Ta’limda onglilik, faollik va mustaqillik tamoyili", "Ta’lim va tarbiyaning uyg’unligi"], correct: 2},
+    {q: "Pedagogikada jazolash usuli qanday amalga oshiriladi?", a: ["Tushuntirish, tanbeh berish, ogohlantirish, qattiq ogohlantirish, uyaltirish", "Kaltaklab, urib, haqorat qilib", "Haqorat qilib", "Tanbeh berib"], correct: 0},
+    {q: "Pedagogika tarixi bo‘limining asosiy manbalari qaysilar?", a: ["Davlat hujjatlari, tarixiy g‘oyalar, pedagogik meros", "Milliy meros va umumiy qadriyatlar", "Buyuk pedagoglar asarlari, xalq pedagogik adabiyotlari", "Xalq og‘zaki ijodi, pedagogik qadriyatlar, tarixiy manbalar, ta’lim tarbiyaga doir asarlar, davlat qonun va qarorlari"], correct: 3},
+    {q: "«Turkiy Guliston yoxud axloq» asarining muallifi?", a: ["A.Avloniy", "Munavvar Qori", "Fitrat", "Behbudiy"], correct: 0},
+    {q: "A.Navoiy umrining oxirgi yillarida yozilgan ta’lim-tarbiyaviy xarakterga ega bo‘lgan asar nomi qaysi qatorda to‘g‘ri ko‘rsatilgan?", a: ["Mahbub ul-qulub", "Hayrat ul-abror", "Xamsa", "Farxod va Shirin"], correct: 0},
+    {q: "Pedagogik mahoratning o‘zaro bog‘liq bo‘lgan asosiy qismlarini aniqlang?", a: ["Pedagogik insonparvarlik yo‘nalishi", "Ixtisos mutaxassislikka doir bilimlar", "Pedagogik qobiliyat va pedagogik texnalogiya", "Barcha javoblar to‘g‘ri"], correct: 3},
+    {q: "“Pedagogik mahorat” fanining maqsadini belgilang?", a: ["Pedagogning qobiliyati", "Pedagogning mahorati", "Pedagogning iqtidori", "Pedagogning bilimi"], correct: 1},
+    {q: "Pedagogik mahorat fanining vazifalari nimadan iborat?", a: ["Ta’lim-tarbiya sohasidagi tajribalarni umumlashtiradi, tarbiyaning kelgusidagi rivojlanish istiqbollari yo‘llarini yoritib beradi, tarbiyaviy ishlarning shakllarini ko‘rsatadi", "Tarbiyaning maqsadi, ma’zmuni, usullari, uni tashkil etishdagi shakllari o‘rtasidagi bog‘lanishlarni ko‘rsatadi", "Shaxsni har tomonlama taraqqiy ettirishda tarbiyaning rolini ochib beradi", "Barcha javoblar to‘g‘ri"], correct: 0},
+    {q: "Pedagogik malaka deb nimaga aytiladi?", a: ["Turli ixtisoslar bo‘yicha o‘qituvchiga xos fazilatlarning namoyon bo‘lishi", "Pedagogik tafakkur egasi munosib shaxs, o‘z ishining ustasi bo‘lish", "Mustahkam kasb-kor faoliyatining ma’naviy asosiga ega bo‘lish", "Egallagan bilim va ko‘nikmalari asosida faoliyatining ma’lum turini uddalay olish yaxshi bajara olish qobiliyatidir"], correct: 3},
+    {q: "O‘qituvchi faoliyatiga oid malakalardan biri tashkilotchilik malakasiga tegishli xususiyatni ko‘rsating", a: ["Tarbiyaviy ishlarni rejalashtira bilish faoliyatning eng maqsadga muvofiq turlarini tanlay bilish. ota-onalar va keng jamoatchilik o‘rtasidagi ishlarni tashkil eta bilish", "O‘quvchilar orasida faol bolalarni aniqlay bilish", "Tarkibiy ishlarni rejalashtira bilish faoliyatning eng maqsadga muvofiq turlarini tanlay bilish", "Ota-onalar va keng jamoatchilik o‘rtasidagi ishlarni tashkil eta bilish"], correct: 0},
+    {q: "Pedagogik mahorat darajalarini belgilang", a: ["Pedagogik mahorat, navotorlik, kasbiy bilimdonlik", "Reproduktiv, moslashuvchan, local", "Loyihalash, konstruksiyalash, tashkilotchilik", "To‘g‘ri javob yo‘q"], correct: 2},
+    {q: "Mahoratning shakllanish bosqichlariga nimalar kiradi?", a: ["Reproduktivlik, ijodiylik, ijodiy-novatorlik", "Navatorlik, kasbiy bilimdonlik, fannig uslubi", "Bilim, ko‘nikma, malaka", "Intilish o‘zlashtirish, yetkazib berish"], correct: 0},
+    {q: "Qobiliyat nima?", a: ["Faoliyat jarayonida paydo bo‘lib rivojlanib layoqat zehn istedod kabi xislatlar", "Shaxsga xos barcha ijobiy sifatlarning jamlanmasi", "Shaxsga xos bo’lgan ijobiy fazilatlar", "Shaxsning muayyan faoliyat yuzasidan layoqati va uning ishini muvafaqiyatli bajarishdagi subyektiv shart-sharoitni ifodalovchi individual psixik xususiyatlaridir"], correct: 3},
+    {q: "O‘qituvchi kasbiy faoliyati qanday qobiliyatni talab qiladi?", a: ["Kommunikativ, didaktik", "Perseptiv, empatiya", "Bilish, anglash", "Umumiy, xususiy"], correct: 0},
+    {q: "Komunikativ qobiliyat bu ...?", a: ["Pedagogik o‘zaro aloqalar doirasidagi o‘ziga xos tarzda namoyon bo‘ladigan muloqot qobiliyatidir", "O‘qituvchining o‘z vazifasiga ijodiy yangicha yondoshishi, o‘quvchilarning ta’lim tarbiyasida yangi samarali yo‘l va vositalarni qidirib topa bilishdir", "Shaxsga xos barsa ijobiy sifatlarning jamlanmasidir", "Ijodiy yangicha yondashuv"], correct: 0},
+    {q: "O‘qitish jarayonida o‘quvchilar va o‘qituvchilar o‘rtasida necha xil emotsional muloqat turlari sodir bo‘ladi?", a: ["3", "2", "4", "5"], correct: 1},
+    {q: "Muomalada asosiy vosita nima?", a: ["Qo‘l harakati", "Til", "Gavda harakati", "2 va 3 javoblar to‘g‘ri"], correct: 1},
+    {q: "Yunonchadan tarjima qilinganda o‘rgatish, o‘qitish ma’nosini bildiradigan so’z qaysi qatorda keltirilgan?", a: ["Pedagog", "O’qituvchi", "Ta’lim", "Didaktika"], correct: 3},
+    {q: "Didaktika atamasini birinchi bo’lib kim fanga kiritgan?", a: ["Rene Dekart", "Yan Amos Komenskiy", "V.Ratke", "Arastu"], correct: 2},
+    {q: "“Buyuk didaktika”asari muallifi kim?", a: ["Rene Dekart", "Yan Amos Komenskiy", "V.Ratke", "Arastu"], correct: 1},
+    {q: "«Hammani hamma narsaga o‘rgatish san’ati» didaktikaga nisbatan qo’llanilgan ushbu ta’rif muallifi qaysi qatorda keltirilgan?", a: ["Rene Dekart", "Yan Amos Komenskiy", "V.Ratke", "Arastu"], correct: 1},
+];
+
+// random
+questions.sort(() => Math.random() - 0.5);
+
+let index = 0;
+let score = 0;
+
+function loadQuestion() {
+    const q = questions[index];
+    document.getElementById("question").textContent = q.q;
+
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    q.a.forEach((ans, i) => {
+        const btn = document.createElement("button");
+        btn.textContent = ans;
+        btn.onclick = () => checkAnswer(i);
+        answersDiv.appendChild(btn);
+    });
+
+    document.getElementById("progress-bar").style.width =
+        (index / questions.length) * 100 + "%";
+}
+
+function checkAnswer(i) {
+    if (i === questions[index].correct) score++;
+    index++;
+
+    if (index < questions.length) loadQuestion();
+    else showResult();
+}
+
+function showResult() {
+    document.getElementById("quiz-wrapper").classList.add("hidden");
+
+    const r = document.getElementById("result");
+    r.classList.remove("hidden");
+    r.textContent = `Natija: ${score} / ${questions.length}`;
+
+    document.getElementById("restart").classList.remove("hidden");
+    document.getElementById("progress-bar").style.width = "100%";
+}
+
+function restart() {
+    index = 0;
+    score = 0;
+    questions.sort(() => Math.random() - 0.5);
+
+    document.getElementById("quiz-wrapper").classList.remove("hidden");
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("restart").classList.add("hidden");
+
+    loadQuestion();
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
